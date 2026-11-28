@@ -7,25 +7,30 @@ import {
   ClipboardList,
   Activity,
   ChartNoAxesCombined,
+  LogOut,
 } from "lucide-react";
+import { useAuth } from "../auth/AuthContext";
 
 const links = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard },
-  { to: "/personas", label: "Personas", icon: Users },
-  { to: "/ejercicios", label: "Ejercicios", icon: Dumbbell },
-  { to: "/rutinas", label: "Rutinas", icon: ClipboardList },
-  { to: "/entrenamiento", label: "Entrenamiento", icon: Activity },
-  { to: "/progreso", label: "Progreso", icon: ChartNoAxesCombined },
+  { to: "/personas", label: "Personas", icon: Users, rol: "ADMIN" },
+  { to: "/ejercicios", label: "Ejercicios", icon: Dumbbell, rol: "ADMIN" },
+  { to: "/rutinas", label: "Rutinas", icon: ClipboardList, rol: "ADMIN" },
+  { to: "/entrenamiento", label: "Entrenamiento", icon: Activity, rol: "CLIENTE" },
+  { to: "/progreso", label: "Progreso", icon: ChartNoAxesCombined, rol: "CLIENTE" },
 ];
 
 export default function MainLayout() {
+  const { user, logout } = useAuth();
+  const visibleLinks = links.filter((link) => !link.rol || link.rol === user.rol);
+
   return (
     <div className="app-layout">
       <aside className="sidebar">
         <h2>TrainTrack</h2>
 
         <nav>
-          {links.map(({ to, label, icon: Icon }) => (
+          {visibleLinks.map(({ to, label, icon: Icon }) => (
             <NavLink
               key={to}
               to={to}
@@ -44,6 +49,12 @@ export default function MainLayout() {
       <main className="main-content">
         <header className="topbar">
           <span>Gestión de entrenamiento</span>
+          <div className="session">
+            <span>{user.nombre}</span>
+            <button type="button" className="secondary" onClick={logout}>
+              <LogOut size={16} aria-hidden="true" /> Salir
+            </button>
+          </div>
         </header>
 
         <section className="page-content">

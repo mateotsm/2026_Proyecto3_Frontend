@@ -1,16 +1,19 @@
-# React + Vite
+# Frontend – Gestor de entrenamiento (Proyecto 3)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite. Necesita el backend en ejecución.
 
-Currently, two official plugins are available:
+## Puesta en marcha
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. `npm install`
+2. Copiar `.env.example` como `.env` (cambiarlo solo si el backend no está en el puerto 3000).
+3. `npm run dev` y abrir http://localhost:5173.
 
-## React Compiler
+## Pantallas
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Ruta | Rol | Estado |
+| --- | --- | --- |
+| `/login`, `/registro` | Público | Funcionando |
+| `/personas` | ADMIN | Lista de clientes |
+| `/ejercicios` | ADMIN | Alta y filtros |
+| `/rutinas` | ADMIN | Pendiente |
+| `/entrenamiento`, `/progreso` | CLIENTE | Pendiente |

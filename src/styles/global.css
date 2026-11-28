@@ -68,6 +68,140 @@ body {
   padding: 28px;
 }
 
+.topbar {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.session {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.auth-page .card {
+  width: min(400px, 100%);
+}
+
+.card {
+  background: white;
+  border: 1px solid #e5e9ef;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.card h1,
+.card h2 {
+  margin-top: 0;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.form-grid h2,
+.form-grid .full {
+  grid-column: 1 / -1;
+}
+
+.form-grid button {
+  justify-self: start;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px;
+  font: inherit;
+  font-weight: 400;
+  border: 1px solid #c3ccda;
+  border-radius: 8px;
+  background: white;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px 18px;
+  font: inherit;
+  color: white;
+  background: #172033;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+button.secondary {
+  color: #172033;
+  background: #e5e9ef;
+}
+
+.error {
+  color: #b42318;
+  margin: 0;
+}
+
+.success {
+  color: #067647;
+  margin: 0;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px;
+  border-bottom: 1px solid #e5e9ef;
+}
+
 @media (max-width: 700px) {
   .sidebar {
     width: 72px;
@@ -89,5 +223,13 @@ body {
 
   .page-content {
     padding: 16px;
+  }
+
+  .topbar {
+    padding: 0 16px;
+  }
+
+  .session span {
+    display: none;
   }
 }
