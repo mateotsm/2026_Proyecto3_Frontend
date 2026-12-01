@@ -15,5 +15,5 @@ React + Vite. Necesita el backend en ejecución.
 | `/login`, `/registro` | Público | Funcionando |
 | `/personas` | ADMIN | Lista de clientes |
 | `/ejercicios` | ADMIN | Alta y filtros |
-| `/rutinas` | ADMIN | Pendiente |
+| `/rutinas` | ADMIN | Alta e historial por cliente |
 | `/entrenamiento`, `/progreso` | CLIENTE | Pendiente |
