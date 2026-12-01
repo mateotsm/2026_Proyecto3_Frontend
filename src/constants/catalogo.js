@@ -30,3 +30,10 @@ export const TIPOS_FALLO = {
   FALLO_TECNICO: "Técnico",
   FALLO_MUSCULAR: "Muscular",
 };
+
+export const CLASIFICACIONES_IMC = {
+  BAJO_PESO: "Bajo peso",
+  NORMAL: "Normal",
+  SOBREPESO: "Sobrepeso",
+  OBESIDAD: "Obesidad",
+};

@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import AuthProvider from "./auth/AuthProvider";
 import ProtectedRoute from "./auth/ProtectedRoute";
 import MainLayout from "./layouts/MainLayout";
+import Asistencias from "./pages/Asistencias";
 import Dashboard from "./pages/Dashboard";
 import Ejercicios from "./pages/Ejercicios";
 import Entrenamiento from "./pages/Entrenamiento";
@@ -28,6 +29,7 @@ function App() {
                 <Route path="/personas" element={<Personas />} />
                 <Route path="/ejercicios" element={<Ejercicios />} />
                 <Route path="/rutinas" element={<Rutinas />} />
+                <Route path="/asistencias" element={<Asistencias />} />
               </Route>
 
               <Route element={<ProtectedRoute roles={["CLIENTE"]} />}>

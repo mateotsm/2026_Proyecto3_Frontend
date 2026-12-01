@@ -6,6 +6,7 @@ import {
   Users,
   ClipboardList,
   Activity,
+  CalendarCheck,
   ChartNoAxesCombined,
   LogOut,
 } from "lucide-react";
@@ -16,6 +17,7 @@ const links = [
   { to: "/personas", label: "Personas", icon: Users, rol: "ADMIN" },
   { to: "/ejercicios", label: "Ejercicios", icon: Dumbbell, rol: "ADMIN" },
   { to: "/rutinas", label: "Rutinas", icon: ClipboardList, rol: "ADMIN" },
+  { to: "/asistencias", label: "Asistencias", icon: CalendarCheck, rol: "ADMIN" },
   { to: "/entrenamiento", label: "Entrenamiento", icon: Activity, rol: "CLIENTE" },
   { to: "/progreso", label: "Progreso", icon: ChartNoAxesCombined, rol: "CLIENTE" },
 ];

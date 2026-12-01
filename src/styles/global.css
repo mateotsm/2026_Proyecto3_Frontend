@@ -293,6 +293,10 @@ summary {
   gap: 2px;
 }
 
+.day-tabs.periodo button {
+  flex-basis: 100px;
+}
+
 .day-tabs small {
   font-size: 12px;
 }
@@ -406,6 +410,146 @@ summary {
   font-weight: 600;
 }
 
+.badge.warning {
+  background: #fef0c7;
+  color: #93370d;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.stats div {
+  background: #f4f6f8;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.stats dd .badge {
+  padding: 2px 6px;
+  font-size: 12px;
+}
+
+.card .stats {
+  margin: 16px 0 0;
+}
+
+.workout > .stats div,
+.report > .stats div {
+  background: white;
+  border: 1px solid #e5e9ef;
+}
+
+.stats dt {
+  font-size: 12px;
+  color: #556070;
+}
+
+.stats dd {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.stats dd .badge,
+td .badge {
+  margin: 0;
+}
+
+.report {
+  max-width: 800px;
+}
+
+.chart {
+  margin: 16px 0 0;
+}
+
+.chart figcaption {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.chart-area {
+  position: relative;
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  touch-action: pan-y;
+}
+
+.chart text {
+  font-size: 12px;
+  fill: #556070;
+}
+
+.chart .value {
+  font-weight: 700;
+  fill: #172033;
+}
+
+.chart svg:focus {
+  outline: none;
+}
+
+.chart svg:focus-visible {
+  outline: 2px solid #528bff;
+}
+
+.chart .grid {
+  stroke: #e5e9ef;
+}
+
+.chart .goal {
+  stroke: #556070;
+  stroke-dasharray: 6 4;
+}
+
+.chart .line {
+  fill: none;
+  stroke: #2a78d6;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.chart .point {
+  fill: #2a78d6;
+  stroke: white;
+  stroke-width: 2;
+}
+
+.chart .cursor {
+  stroke: #98a2b3;
+}
+
+.tooltip {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #172033;
+  color: white;
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.chart details {
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+.chart summary {
+  padding: 10px 0;
+}
+
 @media (max-width: 700px) {
   .app-layout {
     flex-direction: column;
@@ -445,6 +589,22 @@ summary {
 
   .topbar {
     padding: 0 16px;
+  }
+
+  /* El reporte entra en la pantalla sin desplazarse de costado. */
+  .report .card.table-wrap {
+    padding: 4px 8px;
+  }
+
+  .report th,
+  .report td {
+    padding: 8px 3px;
+    font-size: 12px;
+  }
+
+  .report td .badge {
+    padding: 2px 6px;
+    font-size: 11px;
   }
 
   .session span {

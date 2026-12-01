@@ -16,5 +16,6 @@ React + Vite. Necesita el backend en ejecución.
 | `/personas` | ADMIN | Lista de clientes |
 | `/ejercicios` | ADMIN | Alta y filtros |
 | `/rutinas` | ADMIN | Alta e historial por cliente |
+| `/asistencias` | ADMIN | Reporte de asistencias por cliente |
 | `/entrenamiento` | CLIENTE | Rutina activa y registro de series |
-| `/progreso` | CLIENTE | Pendiente |
+| `/progreso` | CLIENTE | Peso, IMC y progreso en destacados |
