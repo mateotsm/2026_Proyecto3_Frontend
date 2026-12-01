@@ -24,3 +24,9 @@ export const TIPOS_EJERCICIO = {
   FUERZA: "Fuerza",
   AEROBICO: "Aeróbico",
 };
+
+export const TIPOS_FALLO = {
+  NINGUNO: "Ninguno",
+  FALLO_TECNICO: "Técnico",
+  FALLO_MUSCULAR: "Muscular",
+};
