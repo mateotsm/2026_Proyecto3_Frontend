@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Activity } from "lucide-react";
 import { Link, Navigate } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 
@@ -25,6 +26,12 @@ export default function Login() {
   return (
     <main className="auth-page">
       <form className="card form" onSubmit={handleSubmit}>
+        <div className="brand auth-brand">
+          <Activity size={28} strokeWidth={3} aria-hidden="true" />
+          <div>
+            Train<span>Track</span>
+          </div>
+        </div>
         <h1>Iniciar sesión</h1>
         <label>
           Correo
