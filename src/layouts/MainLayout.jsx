@@ -10,6 +10,7 @@ import {
   Users,
 } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
+import ThemeToggle from "../theme/ThemeToggle";
 
 const links = [
   { to: "/", label: "Resumen", icon: LayoutDashboard },
@@ -65,6 +66,7 @@ export default function MainLayout() {
         <header className="topbar">
           <span>{user.rol === "ADMIN" ? "Panel del entrenador" : "Panel del deportista"}</span>
           <div className="session">
+            <ThemeToggle />
             <span className="avatar" aria-hidden="true">{iniciales(user.nombre)}</span>
             <span className="user-name">{user.nombre}</span>
             <button type="button" className="secondary" onClick={logout}>

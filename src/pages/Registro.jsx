@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Activity } from "lucide-react";
 import { Link, Navigate } from "react-router-dom";
+import ThemeToggle from "../theme/ThemeToggle";
 import { useAuth } from "../auth/AuthContext";
 
 export default function Registro() {
@@ -25,6 +26,7 @@ export default function Registro() {
 
   return (
     <main className="auth-page">
+      <div className="auth-theme"><ThemeToggle /></div>
       <form className="card form" onSubmit={handleSubmit}>
         <div className="brand auth-brand">
           <Activity size={28} strokeWidth={3} aria-hidden="true" />
