@@ -2,6 +2,7 @@ import { useState } from "react";
 import { INTENSIDADES, TIPOS_FALLO } from "../constants/catalogo";
 import { resumenSerie } from "../utils/pauta";
 import FormularioSerie from "./FormularioSerie";
+import MediaEjercicio from "./MediaEjercicio";
 
 /** Un ejercicio planificado (HU-16) con las series de hoy (HU-17 y HU-18). */
 export default function EjercicioSesion({ item, registradas, habilitado, onSaved }) {
@@ -26,6 +27,12 @@ export default function EjercicioSesion({ item, registradas, habilitado, onSaved
       <h2>{item.orden}. {item.exercise.nombre}</h2>
       {item.esDestacado && <span className="badge">★ Destacado</span>}
       {item.exercise.descripcion && <p>{item.exercise.descripcion}</p>}
+      {item.exercise.mediaUrl && (
+        <details className="media-details">
+          <summary>Ver cómo se hace</summary>
+          <MediaEjercicio ejercicio={item.exercise} />
+        </details>
+      )}
 
       <dl className="plan">
         {plan.map(([label, value]) => (

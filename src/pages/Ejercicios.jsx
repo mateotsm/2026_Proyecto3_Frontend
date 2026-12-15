@@ -1,6 +1,11 @@
 import { useEffect, useState } from "react";
 import { api } from "../api/client";
+import MediaEjercicio from "../components/MediaEjercicio";
+import SelectorMedia from "../components/SelectorMedia";
 import { GRUPOS_MUSCULARES, TIPOS_EJERCICIO } from "../constants/catalogo";
+import { resolverMedia } from "../utils/media";
+
+const SIN_MEDIA = { modo: "ninguno", archivo: null, enlace: "" };
 
 function Options({ values }) {
   return Object.entries(values).map(([value, label]) => (
@@ -16,6 +21,10 @@ export default function Ejercicios() {
   const [formError, setFormError] = useState("");
   const [message, setMessage] = useState("");
   const [sending, setSending] = useState(false);
+  const [media, setMedia] = useState(SIN_MEDIA);
+  // Ejercicio cuyo recurso se está agregando o cambiando, y lo elegido para él.
+  const [editando, setEditando] = useState(null);
+  const [mediaEdicion, setMediaEdicion] = useState(SIN_MEDIA);
 
   useEffect(() => {
     // Ignora respuestas viejas si el filtro cambia antes de que lleguen.
@@ -44,8 +53,13 @@ export default function Ejercicios() {
     setMessage("");
     setSending(true);
     try {
-      const created = await api("/exercises", { method: "POST", body: data });
+      const mediaUrl = await resolverMedia(media);
+      const created = await api("/exercises", {
+        method: "POST",
+        body: mediaUrl ? { ...data, mediaUrl } : data,
+      });
       form.reset();
+      setMedia(SIN_MEDIA);
       setMessage(`Se guardó "${created.nombre}"`);
       setVersion((v) => v + 1);
     } catch (e) {
@@ -54,6 +68,30 @@ export default function Ejercicios() {
       setSending(false);
     }
   }
+
+  async function guardarMedia(quitar = false) {
+    setFormError("");
+    setMessage("");
+    setSending(true);
+    try {
+      const mediaUrl = quitar ? null : await resolverMedia(mediaEdicion);
+      await api(`/exercises/${editando.id}/media`, { method: "PATCH", body: { mediaUrl } });
+      setMessage(`Se actualizó la multimedia de "${editando.nombre}"`);
+      setEditando(null);
+      setVersion((v) => v + 1);
+    } catch (e) {
+      setFormError(e.message);
+    } finally {
+      setSending(false);
+    }
+  }
+
+  const abrirEdicion = (exercise) => {
+    setFormError("");
+    setMessage("");
+    setMediaEdicion(SIN_MEDIA);
+    setEditando(exercise);
+  };
 
   const changeFilter = (event) => {
     const { name, value } = event.target;
@@ -92,10 +130,33 @@ export default function Ejercicios() {
           Descripción
           <textarea name="descripcion" rows={3} maxLength={1000} required />
         </label>
-        {formError && <p className="error full" role="alert">{formError}</p>}
+        <SelectorMedia value={media} onChange={setMedia} />
+        {formError && !editando && <p className="error full" role="alert">{formError}</p>}
         {message && <p className="success full" role="status">{message}</p>}
         <button disabled={sending}>{sending ? "Guardando…" : "Guardar ejercicio"}</button>
       </form>
+
+      {editando && (
+        <section className="card form" aria-label={`Multimedia de ${editando.nombre}`}>
+          <h2>Multimedia de {editando.nombre}</h2>
+          <MediaEjercicio ejercicio={editando} />
+          <SelectorMedia value={mediaEdicion} onChange={setMediaEdicion} />
+          {formError && <p className="error" role="alert">{formError}</p>}
+          <div className="actions">
+            <button type="button" disabled={sending} onClick={() => guardarMedia()}>
+              {sending ? "Guardando…" : "Guardar"}
+            </button>
+            {editando.mediaUrl && (
+              <button type="button" className="secondary" disabled={sending} onClick={() => guardarMedia(true)}>
+                Quitar la actual
+              </button>
+            )}
+            <button type="button" className="secondary" onClick={() => setEditando(null)}>
+              Cancelar
+            </button>
+          </div>
+        </section>
+      )}
 
       <div className="card">
         <div className="filters">
@@ -122,7 +183,7 @@ export default function Ejercicios() {
           <div className="table-wrap">
             <table>
               <thead>
-                <tr><th>Nombre</th><th>Grupo</th><th>Subgrupo</th><th>Tipo</th><th>Descripción</th></tr>
+                <tr><th>Nombre</th><th>Grupo</th><th>Subgrupo</th><th>Tipo</th><th>Descripción</th><th>Multimedia</th></tr>
               </thead>
               <tbody>
                 {exercises.map((exercise) => (
@@ -132,6 +193,11 @@ export default function Ejercicios() {
                     <td>{exercise.subgrupoMuscular ?? "—"}</td>
                     <td>{TIPOS_EJERCICIO[exercise.tipo]}</td>
                     <td>{exercise.descripcion}</td>
+                    <td>
+                      <button type="button" className="secondary" onClick={() => abrirEdicion(exercise)}>
+                        {exercise.mediaUrl ? "Ver / cambiar" : "Agregar"}
+                      </button>
+                    </td>
                   </tr>
                 ))}
               </tbody>

@@ -26,10 +26,11 @@ export async function api(path, { method = "GET", body } = {}) {
     response = await fetch(`${BASE_URL}${path}`, {
       method,
       headers: {
-        ...(body && { "Content-Type": "application/json" }),
+        // Con FormData el navegador agrega solo el Content-Type (con el límite del multipart).
+        ...(body && !(body instanceof FormData) && { "Content-Type": "application/json" }),
         ...(token && { Authorization: `Bearer ${token}` }),
       },
-      body: body && JSON.stringify(body),
+      body: body instanceof FormData ? body : body && JSON.stringify(body),
     });
   } catch {
     throw new Error("No se pudo conectar con el servidor");
@@ -44,3 +45,6 @@ export async function api(path, { method = "GET", body } = {}) {
   }
   return data;
 }
+
+/** Los archivos subidos vienen como ruta del servidor; los enlaces externos ya son absolutos. */
+export const urlMedia = (url) => (url?.startsWith("/") ? `${BASE_URL}${url}` : url);
