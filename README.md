@@ -4,7 +4,7 @@ Interfaz web de **TrainTrack**, un gestor de entrenamiento para gimnasios (Proye
 
 - **Stack:** React 19, Vite, react-router-dom, lucide-react y CSS propio. Los gráficos de evolución son SVG propio, sin librerías.
 - **Backend:** repositorio `2026_Proyecto3_Backend`, desplegado en https://two026-proyecto3-backend-fqga.onrender.com
-- **Sitio en la nube:** sitio estático en Render (completar con la URL del sitio).
+- **Sitio en la nube:** sitio estático en Render: https://two026-proyecto3-frontend-6w2p.onrender.com
 
 ## Puesta en marcha local
 
